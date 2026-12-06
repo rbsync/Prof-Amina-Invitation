@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You're Invited — Elena &amp; Tariq</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --card: #ffffff;
+      --ink: #1e2229;
+      --muted: #5d6470;
+      --accent: #8c5a3c;
+      --accent-soft: #f2e8e1;
+      --border: #e6dfd5;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #fdfbf8 0%, var(--bg) 70%);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 32px 16px 64px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      box-shadow: 0 14px 40px rgba(30, 34, 41, 0.06);
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.4rem, 6vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 28px;
+      font-size: 0.98rem;
+    }
+
+    .divider {
+      width: 64px;
+      height: 1px;
+      background: var(--border);
+      margin: 28px auto;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      text-align: left;
+      margin-bottom: 28px;
+    }
+
+    .detail-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .detail-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .detail-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 24px 0 32px;
+    }
+
+    .time-unit {
+      background: var(--accent-soft);
+      border-radius: 12px;
+      padding: 14px 8px;
+    }
+
+    .time-num {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .time-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .rsvp-section {
+      text-align: left;
+      margin-top: 28px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .rsvp-section h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      background: #fcfbfa;
+      color: var(--ink);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(140, 90, 60, 0.25);
+      border-color: var(--accent);
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #edf7ed;
+      color: #1e4620;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 28px 20px;
+      }
+      .countdown {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <p class="eyebrow">Save the Date &amp; Join Us</p>
+      <h1>Elena &amp; Tariq</h1>
+      <p class="subtitle">
+        Together with our families, we joyfully invite you to celebrate an evening of dinner, music, and good company.
+      </p>
+
+      <div class="details-grid">
+        <div class="detail-box">
+          <div class="detail-label">Date &amp; Time</div>
+          <div class="detail-value">Saturday, May 15, 2027</div>
+          <div class="detail-sub">Doors open at 6:00 PM</div>
+        </div>
+        <div class="detail-box">
+          <div class="detail-label">Location</div>
+          <div class="detail-value">The Garden Pavilion</div>
+          <div class="detail-sub">24 Palm Grove Lane</div>
+        </div>
+        <div class="detail-box">
+          <div class="detail-label">Dress Code</div>
+          <div class="detail-value">Garden Formal</div>
+          <div class="detail-sub">Warm neutrals &amp; linen</div>
+        </div>
+      </div>
+
+      <div class="countdown" aria-label="Event countdown">
+        <div class="time-unit">
+          <div class="time-num" id="days">00</div>
+          <div class="time-label">Days</div>
+        </div>
+        <div class="time-unit">
+          <div class="time-num" id="hours">00</div>
+          <div class="time-label">Hours</div>
+        </div>
+        <div class="time-unit">
+          <div class="time-num" id="minutes">00</div>
+          <div class="time-label">Minutes</div>
+        </div>
+        <div class="time-unit">
+          <div class="time-num" id="seconds">00</div>
+          <div class="time-label">Seconds</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="#rsvp">RSVP Now</a>
+        <a class="btn btn-secondary" id="mapLink" href="https://maps.google.com/?q=The+Garden+Pavilion" target="_blank" rel="noopener noreferrer">Open Map</a>
+        <button class="btn btn-secondary" type="button" id="copyLinkBtn">Copy Invite Link</button>
+      </div>
+
+      <section class="rsvp-section" id="rsvp">
+        <h2>Kindly Reply</h2>
+        <p class="subtitle" style="margin: 0 0 18px; text-align: left;">
+          Please let us know if you can make it by April 20, 2027.
+        </p>
+
+        <form id="rsvpForm">
+          <div class="form-group">
+            <label for="guestName">Full Name</label>
+            <input type="text" id="guestName" name="guestName" required placeholder="Your name" />
+          </div>
+
+          <div class="form-group">
+            <label for="attendance">Will you attend?</label>
+            <select id="attendance" name="attendance" required>
+              <option value="Joyfully Accepts">Joyfully Accepts</option>
+              <option value="Regretfully Declines">Regretfully Declines</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="guests">Number of Guests</label>
+            <select id="guests" name="guests">
+              <option value="1">1 Guest</option>
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Dietary Notes or Message (Optional)</label>
+            <textarea id="notes" name="notes" rows="2" placeholder="Vegetarian, allergies, song request..."></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Send RSVP</button>
+          <div class="status-msg" id="rsvpStatus" role="status"></div>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    // 1. Live Countdown Timer (set to your target event date/time)
+    const eventDate = new Date("2027-05-15T18:00:00").getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, eventDate - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 2. Copy Invite Link button
+    const copyBtn = document.getElementById("copyLinkBtn");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        const originalText = copyBtn.textContent;
+        copyBtn.textContent = "Link Copied!";
+        setTimeout(() => {
+          copyBtn.textContent = originalText;
+        }, 1800);
+      } catch {
+        copyBtn.textContent = "Copy from address bar";
+      }
+    });
+
+    // 3. RSVP form handler (saves locally in browser; connect Formspree/Google Sheets for real collection)
+    const form = document.getElementById("rsvpForm");
+    const statusEl = document.getElementById("rsvpStatus");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const attendance = document.getElementById("attendance").value;
+      const guests = document.getElementById("guests").value;
+
+      const entry = {
+        name,
+        attendance,
+        guests,
+        notes: document.getElementById("notes").value.trim(),
+        savedAt: new Date().toISOString()
+      };
+
+      const saved = JSON.parse(localStorage.getItem("rsvpEntries") || "[]");
+      saved.push(entry);
+      localStorage.setItem("rsvpEntries", JSON.stringify(saved));
+
+      statusEl.style.display = "block";
+      statusEl.textContent = `Thanks, ${name}! Recorded "${attendance}" (${guests} guest(s)) in this browser.`;
+      form.reset();
+    });
+  </script>
+</body>
+</html>
